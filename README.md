@@ -13,6 +13,24 @@ end to end.
 > Use this project only for learning, research, and systems you own or have
 > explicit permission to test. It has no network or remote-probing features.
 
+## Research paper
+
+The final report, [*Comparative AES-128 Timing Key Recovery Under a
+Cache-Collision Model*](paper/paper.pdf), presents the experimental methodology
+and results behind this repository. On the retained Apple M4 configuration, the
+fitted 50% verified-recovery threshold was 51,302 traces for C and 265,237
+traces for Go with garbage collection enabled, a 5.17× difference. Disabling Go
+garbage collection reduced the fitted threshold to 243,731 traces, leaving
+about 90% of the original C-Go gap unexplained by garbage collection alone.
+
+The report also documents 30-trial sensitivity sweeps for timing repetition
+and cache-disturbance size, both of which produced non-monotonic recovery
+behavior at 100,000 traces. A comparable pure-Python threshold sweep was not
+completed because its projected runtime was approximately 17.5 days. These
+results validate end-to-end key recovery under the implemented collision model;
+they do not independently establish physical cache collisions as the underlying
+microarchitectural cause.
+
 ## Quick start
 
 The most reliable introduction is the C implementation with synthetic timing.
@@ -183,6 +201,7 @@ written to other paths yourself.
 | [`tests/test_collect_eta.sh`](tests/test_collect_eta.sh) | Cross-implementation ETA-output regression test |
 | [`Makefile`](Makefile) | C build plus repository test and cleanup targets |
 | [`success_attempt.txt`](success_attempt.txt) | Recorded real-timing experiment commands |
+| [`paper/paper.pdf`](paper/paper.pdf) | Final comparative research report and experimental results |
 
 Each language intentionally keeps the complete pipeline in one source file.
 There is no shared library between the ports, so behavioral changes must be
